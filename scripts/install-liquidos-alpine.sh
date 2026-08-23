@@ -1,6 +1,6 @@
 #!/bin/sh
-# LiquidOS Auto-Installer for Alpine Linux
-# Run as root: wget -qO- https://raw.githubusercontent.com/SEU_USUARIO/LiquidOS/main/scripts/install-liquidos-alpine.sh | sh
+# LiquidOS Auto-Installer for Alpine Linux (Fixed Package Names)
+# Run as root: wget -qO- https://raw.githubusercontent.com/daisyjulex/LiquidOS/main/scripts/install-liquidos-alpine.sh | sh
 
 set -e
 
@@ -12,11 +12,13 @@ apk update
 
 echo "Instalando dependências de build..."
 apk add git meson ninja gcc musl-dev linux-virt \
-    wlroots0.17-dev wayland-dev libinput-dev libxkbcommon-dev \
+    wlroots-dev wayland-dev libinput-dev libxkbcommon-dev \
     pixman-dev libdrm-dev mesa-dev mesa-vulkan-drivers \
-    gtk4-dev libadwaita-dev glib-dev modemmanager-dev ofono-dev \
-    sqlite-dev folks-dev evolution-data-server-dev json-glib-dev systemd-dev \
-    dbus polkit seatd vulkan-loader vulkan-tools
+    gtk4-dev libadwaita-dev glib-dev \
+    modemmanager-dev ofono-dev sqlite-dev \
+    folks-dev evolution-data-server-dev json-glib-dev \
+    dbus polkit seatd vulkan-loader vulkan-tools \
+    openrc
 
 echo "Habilitando serviços..."
 rc-update add seatd
@@ -29,7 +31,7 @@ rc-update add local
 
 echo "Clonando LiquidOS..."
 cd /root
-git clone https://github.com/SEU_USUARIO/LiquidOS.git
+git clone https://github.com/daisyjulex/LiquidOS.git
 cd LiquidOS
 
 echo "Compilando (pode demorar 10-20 min)..."
