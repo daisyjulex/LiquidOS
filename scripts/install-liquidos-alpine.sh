@@ -16,7 +16,7 @@ echo "Limpando cache e atualizando..."
 apk cache clean
 apk update
 
-echo "Instalando dependências de build (nomes corretos)..."
+echo "Instalando dependências de build (NOMES CORRETOS DO ALPINE EDGE)..."
 apk add git meson ninja gcc musl-dev linux-virt \
     wlroots0.20-dev wayland-dev libinput-dev libxkbcommon-dev \
     pixman-dev libdrm-dev mesa-dev \
