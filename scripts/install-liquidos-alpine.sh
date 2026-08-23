@@ -1,5 +1,5 @@
 #!/bin/sh
-# LiquidOS Auto-Installer for Alpine Linux (Find correct package names)
+# LiquidOS Auto-Installer for Alpine Linux (Correct Package Names)
 # Run as root: wget -qO- https://raw.githubusercontent.com/daisyjulex/LiquidOS/main/scripts/install-liquidos-alpine.sh | sh
 
 set -e
@@ -16,34 +16,11 @@ echo "Limpando cache e atualizando..."
 apk cache clean
 apk update
 
-echo "=== Procurando nomes corretos dos pacotes ==="
-echo "--- GTK4 ---"
-apk search -x 'gtk4*'
-echo "--- libadwaita ---"
-apk search -x 'libadwaita*'
-echo "--- wlroots ---"
-apk search -x 'wlroots*'
-echo "--- seatd ---"
-apk search -x 'seatd*'
-echo "--- polkit ---"
-apk search -x 'polkit*'
-echo "--- elogind ---"
-apk search -x 'elogind*'
-echo "--- folks ---"
-apk search -x 'folks*'
-echo "--- evolution-data-server ---"
-apk search -x 'evolution-data-server*'
-
-echo ""
-echo "Se algum pacote não existir, use o nome correto da lista acima."
-echo "Pressione ENTER para continuar com instalação usando nomes encontrados..."
-read dummy
-
-echo "Instalando dependências de build..."
+echo "Instalando dependências de build (nomes corretos)..."
 apk add git meson ninja gcc musl-dev linux-virt \
-    wlroots-dev wayland-dev libinput-dev libxkbcommon-dev \
+    wlroots0.20-dev wayland-dev libinput-dev libxkbcommon-dev \
     pixman-dev libdrm-dev mesa-dev \
-    gtk4-dev libadwaita-dev glib-dev \
+    gtk4.0-dev libadwaita-dev glib-dev \
     modemmanager-dev ofono-dev sqlite-dev \
     folks-dev evolution-data-server-dev json-glib-dev \
     dbus polkit seatd vulkan-loader vulkan-tools \
