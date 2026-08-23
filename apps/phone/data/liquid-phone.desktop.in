@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Phone
+GenericName=Phone
+Comment=Make and receive calls
+Exec=@bindir@/liquid-phone
+Icon=liquid-phone
+Terminal=false
+Type=Application
+Categories=System;Telephony;
+StartupNotify=true
+X-Purism-FormFactor=Mobile

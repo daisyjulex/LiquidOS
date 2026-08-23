@@ -1,0 +1,53 @@
+# LiquidOS for PinePhone
+deviceinfo_name="PinePhone"
+deviceinfo_codename="pinephone"
+deviceinfo_arch="aarch64"
+
+# Kernel
+deviceinfo_kernel="linux-pinephone"
+
+# Bootloader
+deviceinfo_bootloader="u-boot"
+
+# Partitions
+deviceinfo_partitions="
+	/boot		vfat		100M
+	/		ext4		+
+	"
+
+# Initfs
+deviceinfo_initfs_features="
+	base
+	display
+	keyboard
+	network
+	"
+
+# Firmware
+deviceinfo_firmware="
+	linux-firmware-ath10k
+	linux-firmware-brcm
+	linux-firmware-rtlwifi
+	"
+
+# Additional packages for LiquidOS
+deviceinfo_packages="
+	liquid-compositor
+	liquid-phone
+	liquid-contacts
+	liquid-messages
+	liquid-settings
+	liquid-home
+	modemmanager
+	ofono
+	networkmanager
+	bluez
+	pipewire
+	wireplumber
+	polkit
+	seatd
+	"
+
+# UI
+deviceinfo_ui="none"
+deviceinfo_display_orientation="normal"

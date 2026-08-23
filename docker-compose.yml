@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  pmos-builder:
+    build:
+      context: .
+      dockerfile: Dockerfile.pmos
+    image: liquidos-pmos-builder
+    volumes:
+      - ./LiquidOS:/work/LiquidOS:ro
+      - pmos-data:/root/.local/var/pmbootstrap
+      - ./output:/output
+    privileged: true
+    environment:
+      - PMOS_VENDOR=liquid
+      - PMOS_DEVICE=qemu-amd64
+    command: >
+      bash -c "
+        ./pmbootstrap.py --no-config-check init --vendor liquid --device qemu-amd64 &&
+        ./pmbootstrap.py build liquid-compositor liquid-phone liquid-contacts liquid-messages liquid-settings liquid-home &&
+        ./pmbootstrap.py install --image-size 2G --fde none &&
+        ./pmbootstrap.py export &&
+        cp /tmp/postmarketOS-export/*.qcow2 /output/liquidos-vm.qcow2
+      "
+
+volumes:
+  pmos-data:
+  output:

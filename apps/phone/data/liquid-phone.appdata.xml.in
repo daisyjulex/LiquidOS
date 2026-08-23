@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.liquid.Phone</id>
+  <name>Phone</name>
+  <summary>Minimal liquid-style phone dialer</summary>
+  <description>
+    <p>LiquidOS Phone app - just calls, contacts, and messages. Nothing else.</p>
+    <p>Features:</p>
+    <ul>
+      <li>Fluid animated dialer</li>
+      <li>Call log with liquid transitions</li>
+      <li>Integrated with ModemManager/oFono</li>
+      <li>Zero bloat, zero tracking</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">liquid-phone.desktop</launchable>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://liquidos.org/screenshots/phone-dialer.png</image>
+    </screenshot>
+  </screenshots>
+  <url type="homepage">https://liquidos.org</url>
+  <url type="bugtracker">https://github.com/liquidos/liquid-phone/issues</url>
+  <project_license>GPL-3.0-only</project_license>
+  <developer_name>LiquidOS Team</developer_name>
+  <provides>
+    <binary>liquid-phone</binary>
+  </provides>
+  <releases>
+    <release version="0.1.0" date="2026-08-23">
+      <description>Initial release</description>
+    </release>
+  </releases>
+  <content_rating type="oars-1.1" />
+</component>

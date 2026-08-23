@@ -1,0 +1,14 @@
+# LiquidOS System Services
+
+[Unit]
+Description=LiquidOS Telephony Stack
+After=network.target
+Wants=modemmanager.service ofono.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/liquid-telephony-setup
+
+[Install]
+WantedBy=multi-user.target

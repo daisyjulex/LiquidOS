@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Contacts
+GenericName=Contacts
+Comment=Manage your contacts
+Exec=@bindir@/liquid-contacts
+Icon=liquid-contacts
+Terminal=false
+Type=Application
+Categories=System;ContactManagement;
+StartupNotify=true
+X-Purism-FormFactor=Mobile

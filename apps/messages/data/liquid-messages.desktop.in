@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Messages
+GenericName=Messages
+Comment=Send and receive SMS/MMS
+Exec=@bindir@/liquid-messages
+Icon=liquid-messages
+Terminal=false
+Type=Application
+Categories=System;InstantMessaging;
+StartupNotify=true
+X-Purism-FormFactor=Mobile

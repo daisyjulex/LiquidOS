@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Home
+GenericName=Home Screen
+Comment=LiquidOS home screen
+Exec=@bindir@/liquid-home
+Icon=liquid-home
+Terminal=false
+Type=Application
+Categories=System;
+StartupNotify=true
+X-Purism-FormFactor=Mobile
+NoDisplay=true

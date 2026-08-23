@@ -1,0 +1,39 @@
+#!/bin/sh
+# LiquidOS Telephony Setup
+
+set -e
+
+echo "Initializing LiquidOS telephony stack..."
+
+# Wait for modem
+for i in $(seq 1 30); do
+    if mmcli -L 2>/dev/null | grep -q "Modem"; then
+        echo "Modem detected"
+        break
+    fi
+    sleep 1
+done
+
+# Enable modem
+mmcli -m any --enable 2>/dev/null || true
+
+# Configure oFono
+if [ -f /etc/ofono/ofono.conf ]; then
+    systemctl restart ofono
+fi
+
+# Wait for registration
+for i in $(seq 1 60); do
+    STATE=$(mmcli -m any --output-keyval 2>/dev/null | grep "state" | cut -d= -f2)
+    if [ "$STATE" = "registered" ] || [ "$STATE" = "connected" ]; then
+        echo "Modem registered"
+        break
+    fi
+    sleep 1
+done
+
+# Signal compositor that telephony is ready
+systemctl --user set-environment LIQUID_TELEPHONY_READY=1
+systemctl --user reload liquid-compositor 2>/dev/null || true
+
+echo "Telephony stack ready"

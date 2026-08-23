@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=LiquidOS
+Comment=Minimal liquid-style mobile OS
+Exec=@bindir@/liquid-compositor
+Type=Application
+DesktopNames=liquid

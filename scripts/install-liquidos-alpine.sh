@@ -1,0 +1,66 @@
+#!/bin/sh
+# LiquidOS Auto-Installer for Alpine Linux
+# Run as root: wget -qO- https://raw.githubusercontent.com/SEU_USUARIO/LiquidOS/main/scripts/install-liquidos-alpine.sh | sh
+
+set -e
+
+echo "=== LiquidOS Auto-Installer ==="
+echo "Atualizando repositórios..."
+echo "https://dl-cdn.alpinelinux.org/alpine/edge/testing" >> /etc/apk/repositories
+echo "https://dl-cdn.alpinelinux.org/alpine/edge/main" >> /etc/apk/repositories
+apk update
+
+echo "Instalando dependências de build..."
+apk add git meson ninja gcc musl-dev linux-virt \
+    wlroots0.17-dev wayland-dev libinput-dev libxkbcommon-dev \
+    pixman-dev libdrm-dev mesa-dev mesa-vulkan-drivers \
+    gtk4-dev libadwaita-dev glib-dev modemmanager-dev ofono-dev \
+    sqlite-dev folks-dev evolution-data-server-dev json-glib-dev systemd-dev \
+    dbus polkit seatd vulkan-loader vulkan-tools
+
+echo "Habilitando serviços..."
+rc-update add seatd
+rc-update add dbus
+rc-update add polkit
+rc-update add networkmanager
+rc-update add modemmanager
+rc-update add ofono
+rc-update add local
+
+echo "Clonando LiquidOS..."
+cd /root
+git clone https://github.com/SEU_USUARIO/LiquidOS.git
+cd LiquidOS
+
+echo "Compilando (pode demorar 10-20 min)..."
+meson setup build --prefix=/usr -Dbuildtype=release
+ninja -C build
+ninja -C build install
+
+echo "Configurando compositor..."
+mkdir -p /etc/liquid
+cp compositor/config/liquid.ini /etc/liquid/
+
+echo "Criando auto-start..."
+cat > /usr/local/bin/start-liquidos << 'EOF'
+#!/bin/sh
+export WLR_RENDERER=vulkan
+export WLR_DRM_DEVICES=/dev/dri/card0
+export XDG_RUNTIME_DIR=/run/user/1000
+mkdir -p "$XDG_RUNTIME_DIR"
+chown user:user "$XDG_RUNTIME_DIR"
+exec liquid-compositor -c /etc/liquid/liquid.ini
+EOF
+chmod +x /usr/local/bin/start-liquidos
+
+mkdir -p /etc/local.d
+cat > /etc/local.d/liquidos.start << 'EOF'
+#!/bin/sh
+su - user -c "start-liquidos" &
+EOF
+chmod +x /etc/local.d/liquidos.start
+
+echo "=== LiquidOS instalado com sucesso! ==="
+echo "Reiniciando em 5 segundos..."
+sleep 5
+reboot

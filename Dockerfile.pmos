@@ -1,0 +1,68 @@
+# Dockerfile for pmbootstrap builder
+FROM alpine:3.20
+
+# Install pmbootstrap dependencies
+RUN apk add --no-cache \
+    git \
+    python3 \
+    py3-pip \
+    py3-setuptools \
+    py3-wheel \
+    qemu-img \
+    qemu-system-x86_64 \
+    qemu-system-aarch64 \
+    e2fsprogs \
+    dosfstools \
+    btrfs-progs \
+    util-linux \
+    busybox \
+    sudo \
+    bash \
+    curl \
+    wget \
+    ca-certificates \
+    gnupg \
+    tar \
+    xz \
+    zstd \
+    lz4 \
+    pigz \
+    pixz \
+    parallel \
+    findutils \
+    coreutils \
+    grep \
+    sed \
+    awk \
+    file \
+    patchelf \
+    binutils \
+    gcc \
+    musl-dev \
+    linux-headers \
+    make \
+    cmake \
+    meson \
+    ninja \
+    pkgconf \
+    ccache
+
+# Create user
+RUN adduser -D -s /bin/bash builder && \
+    echo "builder ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/builder
+
+USER builder
+WORKDIR /home/builder
+
+# Install pmbootstrap
+RUN pip3 install --user --break-system-packages \
+    git+https://gitlab.com/postmarketOS/pmbootstrap.git@master
+
+ENV PATH="/home/builder/.local/bin:${PATH}"
+
+# Set up pmbootstrap config directory
+ENV PMBOOTSTRAP_CONFIG_DIR="/home/builder/.local/var/pmbootstrap"
+ENV PMBOOTSTRAP_WORK_DIR="/home/builder/.local/var/pmbootstrap"
+
+# Default command
+CMD ["/bin/bash"]

@@ -1,0 +1,19 @@
+[Unit]
+Description=LiquidOS Compositor
+Documentation=man:liquid-compositor(1)
+After=systemd-user-sessions.service
+Wants=systemd-user-sessions.service
+
+[Service]
+Type=notify
+ExecStart=@bindir@/liquid-compositor
+Restart=on-failure
+RestartSec=2
+Environment=WLR_RENDERER=vulkan
+Environment=WLR_DRM_DEVICES=/dev/dri/card0
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=graphical-session.target

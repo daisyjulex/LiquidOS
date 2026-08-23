@@ -1,0 +1,808 @@
+/* LiquidOS - Liquid Style Theme */
+
+@define-color liquid_bg #0a0a0f;
+@define-color liquid_surface #12121a;
+@define-color liquid_surface_elevated #1a1a24;
+@define-color liquid_primary #00d4aa;
+@define-color liquid_primary_hover #00e8bb;
+@define-color liquid_primary_press #00c099;
+@define-color liquid_on_primary #0a0a0f;
+@define-color liquid_secondary #6366f1;
+@define-color liquid_secondary_hover #818cf8;
+@define-color liquid_on_secondary #ffffff;
+@define-color liquid_error #f43f5e;
+@define-color liquid_error_hover #fb7185;
+@define-color liquid_on_error #ffffff;
+@define-color liquid_outline #2a2a3a;
+@define-color liquid_outline_variant #3a3a4a;
+@define-color liquid_on_bg #f8fafc;
+@define-color liquid_on_surface #e2e8f0;
+@define-color liquid_on_surface_variant #94a3b8;
+@define-color liquid_shadow #000000;
+
+@define-color liquid_radius_sm 8px;
+@define-color liquid_radius_md 16px;
+@define-color liquid_radius_lg 24px;
+@define-color liquid_radius_full 9999px;
+
+@define-color liquid_blur 20px;
+
+* {
+    transition: all 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+window {
+    background-color: @liquid_bg;
+    color: @liquid_on_bg;
+}
+
+/* Liquid Entry */
+.liquid-entry,
+.liquid-search,
+.liquid-compose-entry {
+    background-color: @liquid_surface;
+    border: 1px solid @liquid_outline;
+    border-radius: @liquid_radius_full;
+    padding: 12px 20px;
+    color: @liquid_on_surface;
+    font-size: 16px;
+    box-shadow: 0 4px 20px @liquid_shadow;
+    backdrop-filter: blur(@liquid_blur);
+}
+
+.liquid-entry:focus,
+.liquid-search:focus,
+.liquid-compose-entry:focus {
+    border-color: @liquid_primary;
+    box-shadow: 0 4px 20px @liquid_shadow, 0 0 0 3px alpha(@liquid_primary, 0.2);
+}
+
+/* Liquid Buttons */
+.liquid-key {
+    background-color: @liquid_surface_elevated;
+    border: 1px solid @liquid_outline;
+    border-radius: @liquid_radius_full;
+    color: @liquid_on_surface;
+    font-size: 24px;
+    font-weight: 500;
+    min-width: 80px;
+    min-height: 80px;
+    box-shadow: 0 2px 10px @liquid_shadow;
+    backdrop-filter: blur(@liquid_blur);
+    transition: all 150ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.liquid-key:hover {
+    background-color: @liquid_surface;
+    border-color: @liquid_outline_variant;
+    transform: scale(1.02);
+}
+
+.liquid-key:active,
+.liquid-key.liquid-pressed {
+    background-color: @liquid_primary;
+    border-color: @liquid_primary;
+    color: @liquid_on_primary;
+    transform: scale(0.96);
+    box-shadow: 0 4px 20px alpha(@liquid_primary, 0.3);
+}
+
+.liquid-action {
+    background-color: @liquid_surface_elevated;
+    border: 1px solid @liquid_outline;
+    border-radius: @liquid_radius_full;
+    color: @liquid_on_surface;
+    min-width: 56px;
+    min-height: 56px;
+    box-shadow: 0 2px 10px @liquid_shadow;
+    backdrop-filter: blur(@liquid_blur);
+}
+
+.liquid-action:hover {
+    background-color: @liquid_surface;
+    border-color: @liquid_outline_variant;
+}
+
+.liquid-action:active {
+    transform: scale(0.95);
+}
+
+.liquid-action.suggested-action {
+    background-color: @liquid_primary;
+    border-color: @liquid_primary;
+    color: @liquid_on_primary;
+}
+
+.liquid-action.suggested-action:hover {
+    background-color: @liquid_primary_hover;
+}
+
+.liquid-action.suggested-action:active {
+    background-color: @liquid_primary_press;
+}
+
+.liquid-action.destructive-action {
+    background-color: @liquid_error;
+    border-color: @liquid_error;
+    color: @liquid_on_error;
+}
+
+.liquid-action.destructive-action:hover {
+    background-color: @liquid_error_hover;
+}
+
+.liquid-action.circular {
+    border-radius: @liquid_radius_full;
+}
+
+/* Liquid Call Buttons */
+.liquid-call-btn {
+    background-color: @liquid_surface_elevated;
+    border: 1px solid @liquid_outline;
+    border-radius: @liquid_radius_full;
+    color: @liquid_on_surface;
+    box-shadow: 0 4px 20px @liquid_shadow;
+    backdrop-filter: blur(@liquid_blur);
+    transition: all 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.liquid-call-btn:hover {
+    background-color: @liquid_surface;
+    transform: scale(1.05);
+}
+
+.liquid-call-btn:active {
+    transform: scale(0.95);
+}
+
+.liquid-call-btn.active {
+    background-color: @liquid_primary;
+    border-color: @liquid_primary;
+    color: @liquid_on_primary;
+}
+
+.liquid-call-btn.destructive-action {
+    background-color: @liquid_error;
+    border-color: @liquid_error;
+    color: @liquid_on_error;
+}
+
+/* Liquid Avatars */
+.liquid-avatar,
+.liquid-avatar-small,
+.liquid-avatar-large {
+    border-radius: @liquid_radius_full;
+    background: linear-gradient(135deg, @liquid_primary, @liquid_secondary);
+    box-shadow: 0 8px 30px alpha(@liquid_primary, 0.3);
+}
+
+.liquid-avatar-small {
+    min-width: 48px;
+    min-height: 48px;
+}
+
+.liquid-avatar-large {
+    min-width: 120px;
+    min-height: 120px;
+}
+
+/* Liquid Lists */
+.liquid-list-row,
+.liquid-contact-row,
+.liquid-conv-row,
+.liquid-call-list,
+.liquid-contact-list,
+.liquid-conversation-list {
+    background-color: transparent;
+}
+
+.liquid-list-row:hover,
+.liquid-contact-row:hover,
+.liquid-conv-row:hover {
+    background-color: alpha(@liquid_surface_elevated, 0.5);
+}
+
+/* Liquid Messages */
+.liquid-bubble {
+    max-width: 75%;
+    padding: 12px 16px;
+    border-radius: @liquid_radius_lg;
+    box-shadow: 0 2px 10px @liquid_shadow;
+}
+
+.liquid-bubble.outgoing {
+    background: linear-gradient(135deg, @liquid_primary, @liquid_secondary);
+    color: @liquid_on_primary;
+    border-bottom-right-radius: 4px;
+}
+
+.liquid-bubble:not(.outgoing) {
+    background-color: @liquid_surface_elevated;
+    border: 1px solid @liquid_outline;
+    color: @liquid_on_surface;
+    border-bottom-left-radius: 4px;
+}
+
+.liquid-message-text {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.liquid-message-time {
+    font-size: 11px;
+    opacity: 0.6;
+    margin-top: 4px;
+}
+
+.liquid-bubble.outgoing .liquid-message-time {
+    color: alpha(@liquid_on_primary, 0.7);
+}
+
+/* Liquid Composer */
+.liquid-composer {
+    background-color: @liquid_surface;
+    border-top: 1px solid @liquid_outline;
+    backdrop-filter: blur(@liquid_blur);
+}
+
+.liquid-compose-entry {
+    border-radius: @liquid_radius_full;
+    background-color: @liquid_surface_elevated;
+}
+
+.liquid-compose-btn {
+    background-color: @liquid_surface_elevated;
+    border: 1px solid @liquid_outline;
+    border-radius: @liquid_radius_full;
+    color: @liquid_on_surface_variant;
+}
+
+.liquid-compose-btn:hover {
+    background-color: @liquid_surface;
+    color: @liquid_on_surface;
+}
+
+.liquid-compose-btn:active {
+    transform: scale(0.95);
+}
+
+.liquid-compose-btn.suggested-action {
+    background-color: @liquid_primary;
+    border-color: @liquid_primary;
+    color: @liquid_on_primary;
+}
+
+/* Liquid Badge */
+.liquid-badge {
+    background-color: @liquid_primary;
+    color: @liquid_on_primary;
+    border-radius: @liquid_radius_full;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    min-width: 20px;
+    min-height: 20px;
+}
+
+/* Liquid Conversation */
+.liquid-conv-name.unread {
+    font-weight: 600;
+}
+
+.liquid-conv-preview {
+    color: @liquid_on_surface_variant;
+    font-size: 14px;
+}
+
+.liquid-conv-time {
+    color: @liquid_on_surface_variant;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* Liquid Contact Detail */
+.liquid-contact-detail {
+    background-color: @liquid_bg;
+}
+
+.liquid-detail-item {
+    color: @liquid_on_surface;
+    font-size: 15px;
+}
+
+.liquid-action-btn {
+    background-color: @liquid_surface_elevated;
+    border: 1px solid @liquid_outline;
+    border-radius: @liquid_radius_full;
+    color: @liquid_on_surface;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 2px 10px @liquid_shadow;
+}
+
+.liquid-action-btn:hover {
+    background-color: @liquid_surface;
+}
+
+.liquid-action-btn:active {
+    transform: scale(0.98);
+}
+
+.liquid-action-btn.suggested-action {
+    background-color: @liquid_primary;
+    border-color: @liquid_primary;
+    color: @liquid_on_primary;
+}
+
+.liquid-title-large {
+    font-size: 28px;
+    font-weight: 600;
+    color: @liquid_on_bg;
+}
+
+.liquid-subtitle {
+    font-size: 16px;
+    color: @liquid_on_surface_variant;
+}
+
+.liquid-text {
+    color: @liquid_on_surface_variant;
+    font-size: 14px;
+}
+
+.dim-label {
+    color: @liquid_on_surface_variant;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Call UI */
+.liquid-call-ui {
+    background-color: @liquid_bg;
+}
+
+.liquid-call-info {
+    text-align: center;
+}
+
+.liquid-call-state {
+    font-size: 16px;
+    color: @liquid_on_surface_variant;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.liquid-duration {
+    font-size: 48px;
+    font-weight: 300;
+    color: @liquid_on_bg;
+    font-variant-numeric: tabular-nums;
+}
+
+.liquid-call-controls {
+    display: flex;
+    gap: 16px;
+}
+
+/* Animations */
+@keyframes liquid-pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.8; }
+}
+
+@keyframes liquid-ripple {
+    0% { transform: scale(0); opacity: 0.4; }
+    100% { transform: scale(2); opacity: 0; }
+}
+
+@keyframes liquid-slide-in {
+    from { transform: translateX(20px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes liquid-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.liquid-animate-in {
+    animation: liquid-slide-in 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.liquid-pulse {
+    animation: liquid-pulse 2s ease-in-out infinite;
+}
+
+/* Scrollbar */
+scrollbar {
+    background-color: transparent;
+}
+
+scrollbar slider {
+    background-color: @liquid_outline_variant;
+    border-radius: 4px;
+    min-width: 8px;
+    min-height: 8px;
+}
+
+scrollbar slider:hover {
+    background-color: @liquid_on_surface_variant;
+}
+
+/* Selection */
+*::selection {
+    background-color: alpha(@liquid_primary, 0.3);
+    color: @liquid_on_bg;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Liquid Settings */
+.liquid-settings-page {
+    background-color: @liquid_bg;
+}
+
+.liquid-settings-sidebar {
+    background-color: @liquid_surface;
+    border-right: 1px solid @liquid_outline;
+}
+
+.liquid-settings-row {
+    background-color: transparent;
+    border-radius: @liquid_radius_md;
+    transition: all 150ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.liquid-settings-row:hover {
+    background-color: @liquid_surface_elevated;
+}
+
+.liquid-settings-row:selected {
+    background: linear-gradient(135deg, alpha(@liquid_primary, 0.2), alpha(@liquid_secondary, 0.2));
+    color: @liquid_primary;
+}
+
+.liquid-settings-icon {
+    color: @liquid_on_surface_variant;
+}
+
+.liquid-settings-row:selected .liquid-settings-icon {
+    color: @liquid_primary;
+}
+
+.liquid-settings-label {
+    font-size: 15px;
+    font-weight: 500;
+    color: @liquid_on_surface;
+}
+
+.liquid-settings-row:selected .liquid-settings-label {
+    color: @liquid_primary;
+}
+
+/* AdwPreferencesGroup styling */
+preferencesgroup {
+    background-color: @liquid_surface;
+    border: 1px solid @liquid_outline;
+    border-radius: @liquid_radius_lg;
+    box-shadow: 0 4px 20px @liquid_shadow;
+    backdrop-filter: blur(@liquid_blur);
+}
+
+preferencesgroup > title {
+    color: @liquid_on_surface_variant;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 16px 16px 8px;
+}
+
+actionrow {
+    background-color: transparent;
+}
+
+actionrow:hover {
+    background-color: alpha(@liquid_surface_elevated, 0.5);
+}
+
+actionrow > title {
+    color: @liquid_on_surface;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+actionrow > subtitle {
+    color: @liquid_on_surface_variant;
+    font-size: 13px;
+}
+
+/* Scale styling */
+scale {
+    color: @liquid_primary;
+}
+
+scale trough {
+    background-color: @liquid_outline;
+    border-radius: 4px;
+    min-height: 6px;
+}
+
+scale trough highlight {
+    background: linear-gradient(90deg, @liquid_primary, @liquid_secondary);
+    border-radius: 4px;
+}
+
+scale slider {
+    background-color: @liquid_primary;
+    border-radius: @liquid_radius_full;
+    min-width: 20px;
+    min-height: 20px;
+    box-shadow: 0 2px 8px alpha(@liquid_primary, 0.4);
+}
+
+scale slider:hover {
+    background-color: @liquid_primary_hover;
+    transform: scale(1.1);
+}
+
+/* Switch styling */
+switch {
+    background-color: @liquid_outline;
+    border-radius: @liquid_radius_full;
+    min-width: 52px;
+    min-height: 28px;
+}
+
+switch:checked {
+    background-color: @liquid_primary;
+}
+
+switch slider {
+    background-color: @liquid_on_bg;
+    border-radius: @liquid_radius_full;
+    min-width: 24px;
+    min-height: 24px;
+    box-shadow: 0 2px 6px @liquid_shadow;
+}
+
+switch:checked slider {
+    background-color: @liquid_on_primary;
+}
+
+/* DropDown styling */
+dropdown {
+    background-color: @liquid_surface_elevated;
+    border: 1px solid @liquid_outline;
+    border-radius: @liquid_radius_md;
+    color: @liquid_on_surface;
+    padding: 8px 16px;
+}
+
+dropdown:hover {
+    border-color: @liquid_outline_variant;
+}
+
+dropdown:focus {
+    border-color: @liquid_primary;
+    box-shadow: 0 0 0 3px alpha(@liquid_primary, 0.2);
+}
+
+/* Entry in settings */
+.liquid-entry {
+    background-color: @liquid_surface_elevated;
+}
+
+/* About page */
+.liquid-about-logo {
+    border-radius: @liquid_radius_lg;
+    background: linear-gradient(135deg, @liquid_primary, @liquid_secondary);
+    box-shadow: 0 12px 40px alpha(@liquid_primary, 0.4);
+}
+
+.liquid-about-name {
+    background: linear-gradient(135deg, @liquid_primary, @liquid_secondary);
+    -gtk-background-clip: text;
+    -gtk-text-fill-color: transparent;
+}
+
+.liquid-about-desc {
+    color: @liquid_on_surface_variant;
+    line-height: 1.6;
+}
+
+.liquid-link {
+    color: @liquid_primary;
+    font-size: 14px;
+}
+
+.liquid-link:hover {
+    color: @liquid_primary_hover;
+}
+
+.liquid-legal {
+    color: @liquid_on_surface_variant;
+    font-size: 12px;
+    opacity: 0.7;
+    line-height: 1.5;
+}
+
+/* Toolbar view */
+toolbarview {
+    background-color: @liquid_bg;
+}
+
+toolbarview > headerbar {
+    background-color: @liquid_surface;
+    border-bottom: 1px solid @liquid_outline;
+    backdrop-filter: blur(@liquid_blur);
+}
+
+headerbar.flat {
+    background-color: transparent;
+    border-bottom: none;
+}
+
+/* Liquid Home */
+.liquid-home-window {
+    background-color: @liquid_bg;
+}
+
+.liquid-home-bg {
+    background: linear-gradient(180deg, @liquid_bg 0%, @liquid_surface 100%);
+}
+
+.liquid-home-topbar {
+    pointer-events: none;
+}
+
+.liquid-home-time {
+    font-size: 48px;
+    font-weight: 300;
+    color: @liquid_on_bg;
+    font-variant-numeric: tabular-nums;
+}
+
+.liquid-home-date {
+    font-size: 14px;
+    color: @liquid_on_surface_variant;
+    text-transform: capitalize;
+}
+
+/* App Grid */
+.liquid-app-grid {
+    background-color: transparent;
+}
+
+.liquid-app-grid-view {
+    background-color: transparent;
+}
+
+.liquid-app-item {
+    background-color: @liquid_surface_elevated;
+    border: 1px solid @liquid_outline;
+    border-radius: @liquid_radius_lg;
+    box-shadow: 0 4px 20px @liquid_shadow;
+    backdrop-filter: blur(@liquid_blur);
+    transition: all 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.liquid-app-item:hover {
+    background-color: @liquid_surface;
+    transform: scale(1.02);
+    box-shadow: 0 8px 30px @liquid_shadow;
+}
+
+.liquid-app-item:active {
+    transform: scale(0.98);
+}
+
+.liquid-app-icon {
+    color: @liquid_primary;
+}
+
+.liquid-app-label {
+    color: @liquid_on_bg;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Quick Settings */
+.liquid-quick-settings {
+    background: linear-gradient(180deg, alpha(@liquid_surface, 0.95), alpha(@liquid_surface_elevated, 0.98));
+    border-radius: @liquid_radius_lg @liquid_radius_lg 0 0;
+    border: 1px solid @liquid_outline;
+    border-bottom: none;
+    box-shadow: 0 -4px 30px @liquid_shadow;
+    backdrop-filter: blur(@liquid_blur);
+    min-height: 400px;
+}
+
+.liquid-qs-tile {
+    background-color: @liquid_surface_elevated;
+    border: 1px solid @liquid_outline;
+    border-radius: @liquid_radius_md;
+    box-shadow: 0 2px 10px @liquid_shadow;
+    backdrop-filter: blur(@liquid_blur);
+    transition: all 150ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.liquid-qs-tile:hover {
+    background-color: @liquid_surface;
+    border-color: @liquid_outline_variant;
+}
+
+.liquid-qs-tile:active {
+    transform: scale(0.95);
+}
+
+.liquid-qs-tile.active {
+    background: linear-gradient(135deg, alpha(@liquid_primary, 0.2), alpha(@liquid_secondary, 0.2));
+    border-color: @liquid_primary;
+}
+
+.liquid-qs-tile.active .liquid-qs-icon,
+.liquid-qs-tile.active .liquid-qs-label {
+    color: @liquid_primary;
+}
+
+.liquid-qs-icon {
+    color: @liquid_on_surface;
+}
+
+.liquid-qs-label {
+    color: @liquid_on_surface;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.liquid-qs-slider-label {
+    color: @liquid_on_surface_variant;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.liquid-qs-scale {
+    color: @liquid_primary;
+}
+
+.liquid-qs-scale trough {
+    background-color: @liquid_outline;
+}
+
+.liquid-qs-scale trough highlight {
+    background: linear-gradient(90deg, @liquid_primary, @liquid_secondary);
+}
+
+.liquid-qs-scale slider {
+    background-color: @liquid_primary;
+    box-shadow: 0 2px 8px alpha(@liquid_primary, 0.4);
+}
+
+.liquid-qs-settings-btn {
+    background-color: @liquid_surface_elevated;
+    border: 1px solid @liquid_outline;
+    border-radius: @liquid_radius_full;
+    color: @liquid_on_surface;
+    padding: 12px 32px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 2px 10px @liquid_shadow;
+}
+
+.liquid-qs-settings-btn:hover {
+    background-color: @liquid_surface;
+    border-color: @liquid_outline_variant;
+}
+
+.liquid-qs-settings-btn:active {
+    transform: scale(0.98);
+}
