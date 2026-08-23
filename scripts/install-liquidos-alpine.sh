@@ -5,13 +5,20 @@
 set -e
 
 echo "=== LiquidOS Auto-Installer ==="
-echo "Configurando repositórios edge/testing..."
+echo "Configurando repositórios edge..."
 cat > /etc/apk/repositories << 'EOF'
 https://dl-cdn.alpinelinux.org/alpine/edge/main
 https://dl-cdn.alpinelinux.org/alpine/edge/community
 https://dl-cdn.alpinelinux.org/alpine/edge/testing
 EOF
+
+echo "Limpando cache e atualizando..."
+apk cache clean
 apk update
+
+echo "Verificando pacotes disponíveis..."
+apk search -x gtk4-dev || echo "gtk4-dev not found, trying alternatives..."
+apk search -x 'gtk4*' | head -20
 
 echo "Instalando dependências de build..."
 apk add git meson ninja gcc musl-dev linux-virt \
