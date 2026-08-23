@@ -9,7 +9,7 @@ project('liquid-compositor', 'c',
   ])
 
 # Dependencies
-wlroots_dep = dependency('wlroots-0.17', version: '>=0.17.0')
+wlroots_dep = dependency('wlroots-0.20', version: '>=0.20.0')
 wayland_server_dep = dependency('wayland-server', version: '>=1.22.0')
 wayland_client_dep = dependency('wayland-client', version: '>=1.22.0')
 xkbcommon_dep = dependency('xkbcommon', version: '>=1.5.0')
