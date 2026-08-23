@@ -1,24 +1,27 @@
 #!/bin/sh
-# LiquidOS Auto-Installer for Alpine Linux (Fixed Package Names)
+# LiquidOS Auto-Installer for Alpine Linux (Correct Package Names)
 # Run as root: wget -qO- https://raw.githubusercontent.com/daisyjulex/LiquidOS/main/scripts/install-liquidos-alpine.sh | sh
 
 set -e
 
 echo "=== LiquidOS Auto-Installer ==="
-echo "Atualizando repositórios..."
-echo "https://dl-cdn.alpinelinux.org/alpine/edge/testing" >> /etc/apk/repositories
-echo "https://dl-cdn.alpinelinux.org/alpine/edge/main" >> /etc/apk/repositories
+echo "Configurando repositórios edge/testing..."
+cat > /etc/apk/repositories << 'EOF'
+https://dl-cdn.alpinelinux.org/alpine/edge/main
+https://dl-cdn.alpinelinux.org/alpine/edge/community
+https://dl-cdn.alpinelinux.org/alpine/edge/testing
+EOF
 apk update
 
 echo "Instalando dependências de build..."
 apk add git meson ninja gcc musl-dev linux-virt \
     wlroots-dev wayland-dev libinput-dev libxkbcommon-dev \
-    pixman-dev libdrm-dev mesa-dev mesa-vulkan-drivers \
+    pixman-dev libdrm-dev mesa-dev \
     gtk4-dev libadwaita-dev glib-dev \
     modemmanager-dev ofono-dev sqlite-dev \
     folks-dev evolution-data-server-dev json-glib-dev \
     dbus polkit seatd vulkan-loader vulkan-tools \
-    openrc
+    openrc elogind
 
 echo "Habilitando serviços..."
 rc-update add seatd
@@ -27,6 +30,7 @@ rc-update add polkit
 rc-update add networkmanager
 rc-update add modemmanager
 rc-update add ofono
+rc-update add elogind
 rc-update add local
 
 echo "Clonando LiquidOS..."
